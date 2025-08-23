@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kontrol Bot Telegram</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    input {
+      width: 300px;
+    }
+    button {
+      background: #0088cc;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #006699;
+    }
+    .box {
+      background: #222;
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kontrol Bot Telegram</h1>
+  <div class="box">
+    <input type="text" id="chatId" placeholder="Masukkan Chat ID">
+    <br>
+    <textarea id="message" rows="4" cols="40" placeholder="Tulis pesan..."></textarea>
+    <br>
+    <button onclick="sendMessage()">Kirim Pesan</button>
+  </div>
+
+  <script>
+    // Masukkan token bot kamu di sini
+    const BOT_TOKEN = "8033510047:AAFoZLJxPEZtVS9hAVIK7_pCT4IYov_1Iuw";
+
+    async function sendMessage() {
+      const chatId = document.getElementById("chatId").value;
+      const message = document.getElementById("message").value;
+
+      if (!chatId || !message) {
+        alert("Chat ID dan Pesan tidak boleh kosong!");
+        return;
+      }
+
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: message
+          })
+        });
+
+        const data = await response.json();
+        if (data.ok) {
+          alert("Pesan berhasil dikirim!");
+        } else {
+          alert("Gagal mengirim: " + data.description);
+        }
+      } catch (error) {
+        alert("Terjadi error: " + error);
+      }
+    }
+  </script>
+</body>
+</html>
